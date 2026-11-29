@@ -4,7 +4,7 @@
 
 ---
 
-> **État : conception.** Rien n'est encore installable. Le dépôt contient les maquettes de l'interface, l'identité visuelle et les premières décisions d'architecture.
+> **État : prototype.** Rien n'est encore installable. Le dépôt contient les maquettes de l'interface, l'identité visuelle, l'architecture et une première brique Rust qui transforme la config d'une machine en commande QEMU.
 
 ## Pourquoi un nouvel hyperviseur
 
@@ -40,14 +40,27 @@ Les données affichées sont des exemples réalistes pour un Ryzen 9 7950X avec 
 
 ```
 brand/            logo, favicon, icônes, guide d'usage (guide-logo.png)
+crates/           code Rust : config, génération de la commande QEMU, CLI hyp
+examples/         configs de machines d'exemple
 design/maquettes/ maquettes HTML statiques de l'interface
 docs/             architecture et décisions
 tools/            script qui régénère les SVG du logo
 ```
 
-## Décisions ouvertes
+## Prototype
 
-Licence et langage du plan de contrôle ne sont pas encore tranchés. Les options et recommandations sont dans [`docs/architecture.md`](docs/architecture.md).
+Le démon s'écrit en Rust. Première brique : lire la config TOML d'une machine, la valider et produire la commande QEMU exacte.
+
+```sh
+cargo run -p hyp -- check examples/vm/100.toml
+cargo run -p hyp -- qemu-cmd --storage examples/storage.toml examples/vm/100.toml
+```
+
+Choix techniques et prochaines étapes : [`docs/architecture.md`](docs/architecture.md).
+
+## Licence
+
+[AGPL-3.0-or-later](LICENSE).
 
 ## Nom
 

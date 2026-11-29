@@ -34,19 +34,19 @@ Document de travail. Rien n'est figé tant que le code n'existe pas, mais chaque
 
 **Interface web.** Application TypeScript servie par le démon. Elle n'utilise que l'API publique : tout ce que fait l'interface est scriptable par la CLI, l'API ou Terraform.
 
-## Décisions à prendre
+## Décisions
 
-| Sujet | Options | Recommandation |
+| Sujet | Choix | Pourquoi |
 | --- | --- | --- |
-| Langage du démon | Go ou Rust | **Go** pour la V0 : rapide à écrire, standard de l'infrastructure (Incus, Docker, Kubernetes), Incus sert de référence à étudier. Rust reste possible pour des briques critiques plus tard. |
-| Licence | AGPL-3.0, Apache-2.0 ou GPL-3.0 | **AGPL-3.0** pour le démon et l'interface, comme Proxmox : personne ne peut revendre une version fermée en service hébergé. **Apache-2.0** pour la CLI, le SDK et le provider Terraform, pour faciliter les intégrations. À trancher avant la première contribution extérieure. |
-| Interface | React, Svelte, Solid | **Svelte** : léger et rapide, adapté à une interface dense mise à jour en temps réel. |
-| Format de config | TOML ou YAML | **TOML** : lisible, commentable, sans pièges d'indentation. |
-| Couche QEMU | libvirt ou QMP direct | **QMP direct**, pour la transparence (voir plus haut). |
+| Licence | **AGPL-3.0-or-later** pour le démon et l'interface | Personne ne peut revendre une version fermée en service hébergé, comme pour Proxmox. La CLI, le SDK et le provider Terraform pourront passer en Apache-2.0 pour faciliter les intégrations. |
+| Langage du démon | **Rust** | Meilleur pari sur le long terme : les VMM modernes (Cloud Hypervisor, Firecracker, crosvm) et les briques rust-vmm sont en Rust, ce qui ouvre la voie à un moteur maison sans changer de langage. Le système de types évite des bugs qui coûteraient des données. Proxmox écrit aussi ses nouveaux composants en Rust. |
+| Interface | **Svelte** (à confirmer) | Léger et rapide, adapté à une interface dense mise à jour en temps réel. |
+| Format de config | **TOML** | Lisible, commentable, sans pièges d'indentation. |
+| Couche QEMU | **QMP direct**, sans libvirt | Transparence : la commande exacte est affichée et modifiable. |
 
 ## Prochaines étapes
 
-1. Trancher licence et langage.
-2. Prototype du démon : lire un fichier TOML, générer la commande QEMU, démarrer et arrêter une VM Linux par QMP.
-3. Ajouter l'épinglage des cœurs et les hugepages, mesurer la latence avec et sans (cyclictest dans l'invité).
-4. Brancher la maquette « Matériel » sur ce prototype.
+1. ~~Lire un fichier TOML et générer la commande QEMU~~ : fait, voir `crates/`.
+2. Démarrer et arrêter une VM par QMP, dans un scope systemd.
+3. Appliquer l'épinglage des cœurs et les hugepages, mesurer la latence avec et sans (cyclictest dans l'invité).
+4. Exposer l'API HTTP et brancher la maquette « Matériel » dessus.

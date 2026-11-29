@@ -1,0 +1,9 @@
+# Stockages du nœud : /etc/hyperion/storage.toml
+
+[local-zfs]
+type = "zfs"
+pool = "tank"
+
+[iso]
+type = "dir"
+path = "/var/lib/hyperion/iso"

@@ -8,3 +8,6 @@ dist/
 *.iso
 *.qcow2
 *.raw
+
+# Rust
+/target/

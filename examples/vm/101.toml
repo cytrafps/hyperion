@@ -1,0 +1,24 @@
+# ubuntu-docker : serveur de conteneurs, profil équilibré
+id   = 101
+name = "ubuntu-docker"
+
+[firmware]
+type    = "uefi"
+efidisk = "local-zfs:vm-101-efi"
+
+[cpu]
+topology = { sockets = 1, cores = 4, threads = 2 }
+pin      = "1-4"
+
+[memory]
+size = "8G"
+
+[[disk]]
+id     = "scsi0"
+volume = "local-zfs:vm-101-disk-0"
+size   = "128G"
+
+[[nic]]
+id     = "net0"
+bridge = "vmbr0"
+queues = 4

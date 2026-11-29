@@ -1,0 +1,54 @@
+# win11-gaming : poste de jeu Windows avec GPU passé, profil faible latence
+id      = 100
+name    = "win11-gaming"
+profile = "latency"
+
+[firmware]
+type        = "uefi"
+secure_boot = true
+tpm         = "2.0"
+efidisk     = "local-zfs:vm-100-efi"
+
+[cpu]
+model    = "host"
+topology = { sockets = 1, cores = 4, threads = 2 }
+pin      = "8-11"          # cœurs physiques, CCD 1
+hyperv   = true
+flags    = ["+invtsc"]
+
+[memory]
+size = "16G"               # hugepages de 1 Go par défaut avec ce profil
+
+[[disk]]
+id     = "scsi0"
+volume = "local-zfs:vm-100-disk-0"
+size   = "256G"
+
+[[disk]]
+id     = "scsi1"
+volume = "local-zfs:vm-100-disk-1"
+size   = "1T"
+
+[[nic]]
+id     = "net0"
+bridge = "vmbr0"
+vlan   = 20
+queues = 8
+mac    = "BC:24:11:3A:9F:02"
+
+[[pci]]
+host        = "0000:03:00.0"   # RTX 5070 Ti, GPU
+primary_gpu = true
+
+[[pci]]
+host = "0000:03:00.1"          # RTX 5070 Ti, audio HDMI
+
+[[usb]]
+device = "046d:c547"           # récepteur Logitech
+
+[[usb]]
+port = "1-4"
+
+[autostart]
+order = 2
+delay = 30
