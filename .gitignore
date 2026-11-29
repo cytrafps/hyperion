@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+node_modules/
+dist/
+*.iso
+*.qcow2
+*.raw

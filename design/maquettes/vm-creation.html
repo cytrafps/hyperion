@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouvelle machine — Hyperion</title>
+<link rel="icon" href="../../brand/web/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.step { display:flex; flex-direction:column; align-items:flex-start; gap:2px; width:100%; padding:8px 12px; border-radius:8px; border:0; background:none; color:var(--tx2); text-align:left; cursor:pointer; transition:background-color .15s var(--ease); }
+.step:hover { background:var(--card); color:var(--tx); }
+.step[aria-current="step"] { background:var(--raised); color:var(--tx); box-shadow:inset 2px 0 0 var(--amber); }
+.step small { font-size:12px; }
+.core-grid { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:6px; }
+.core { display:grid; grid-template-columns:1fr 1fr; gap:3px; padding:6px; border-radius:6px; border:1px solid var(--line); background:var(--bg); cursor:pointer; transition:border-color .15s var(--ease); }
+.core span { height:24px; border-radius:3px; background:transparent; box-shadow:inset 0 0 0 1px var(--line2); }
+.core em { grid-column:1 / -1; font-style:normal; font-size:11px; line-height:12px; color:var(--tx3); text-align:left; }
+.core:hover:not(:disabled) { border-color:var(--line2); }
+.core[aria-pressed="true"] span { background:var(--amber); box-shadow:none; }
+.core:disabled { cursor:not-allowed; }
+.core:disabled span { background:#2c2c2f; box-shadow:none; }
+.core:disabled em { color:#5a5a60; }
+@media (max-width: 700px) { .core-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+</style>
+</head>
+<body class="app">
+<header class="top">
+  <a class="brand" href="index.html"><svg width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><rect x="26" y="26" width="60" height="60" rx="9" fill="#EDEDED"/><rect x="26" y="98" width="60" height="60" rx="9" fill="#EDEDED"/><rect x="26" y="170" width="60" height="60" rx="9" fill="#EDEDED"/><rect x="170" y="26" width="60" height="60" rx="9" fill="#EDEDED"/><rect x="170" y="98" width="60" height="60" rx="9" fill="#EDEDED"/><rect x="170" y="170" width="60" height="60" rx="9" fill="#EDEDED"/><rect x="98" y="98" width="60" height="60" rx="9" fill="#F2B547"/></svg>Hyperion</a>
+  <label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Rechercher une machine, un stockage, une tâche" aria-label="Rechercher"><kbd>⌘K</kbd></label>
+  <div class="top-right">
+    <span class="t3 mono" style="font-size:12px">v0.1.0</span>
+    <button class="btn ghost" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>admin@local</button>
+  </div>
+</header>
+<nav class="tree" aria-label="Ressources">
+  <div class="tree-label"><span>Centre de données</span><span class="mono">1 nœud</span></div>
+  <a class="node" href="index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>srv-01<span class="meta">12 j</span></a>
+  <div class="tree-group"><div class="tree-label lvl1"><span>Machines virtuelles</span><span class="mono">6</span></div><a class="node lvl2" href="vm-materiel.html"><span class="dot"></span><span class="id">100</span>win11-gaming<span class="meta">8 vCPU</span></a><a class="node lvl2" href="vm-materiel.html"><span class="dot"></span><span class="id">101</span>ubuntu-docker<span class="meta">8 vCPU</span></a><a class="node lvl2" href="vm-materiel.html"><span class="dot"></span><span class="id">102</span>debian-nextcloud<span class="meta">4 vCPU</span></a><a class="node lvl2" href="vm-materiel.html"><span class="dot"></span><span class="id">103</span>winsrv-ad<span class="meta">4 vCPU</span></a><a class="node lvl2" href="vm-materiel.html"><span class="dot off"></span><span class="id">104</span>opnsense-lab<span class="meta"></span></a><a class="node lvl2" href="vm-materiel.html"><span class="dot off"></span><span class="id">105</span>kali-tests<span class="meta"></span></a></div>
+  <div class="tree-group"><div class="tree-label lvl1"><span>Conteneurs</span><span class="mono">3</span></div><a class="node lvl2" href="index.html"><span class="dot"></span><span class="id">200</span>pihole</a><a class="node lvl2" href="index.html"><span class="dot"></span><span class="id">201</span>traefik</a><a class="node lvl2" href="index.html"><span class="dot off"></span><span class="id">202</span>grafana</a></div>
+  <div class="tree-group"><div class="tree-label lvl1"><span>Stockage</span></div>
+    <a class="node lvl2" href="index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>local-zfs<span class="meta">30 %</span></a>
+    <a class="node lvl2" href="index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></svg>nas-s3<span class="meta">sauvegardes</span></a>
+    <a class="node lvl2" href="index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>iso<span class="meta">14 images</span></a>
+  </div>
+  <div class="tree-group"><div class="tree-label lvl1"><span>Réseau</span></div>
+    <a class="node lvl2" href="index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/></svg>vmbr0<span class="meta">LAN</span></a>
+    <a class="node lvl2" href="index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/></svg>vmbr1<span class="meta">VLAN 20–40</span></a>
+  </div>
+</nav>
+<main class="content">
+<div class="page-head">
+  <h1>Nouvelle machine</h1>
+  <div class="seg" role="group" aria-label="Mode de création"><button type="button" aria-pressed="false">Rapide</button><button type="button" aria-pressed="true">Complet</button></div>
+  <div class="actions">
+    <a class="btn ghost" href="index.html">Annuler</a>
+    <button class="btn" type="button">Enregistrer comme modèle</button>
+    <a class="btn primary" href="vm-materiel.html">Créer la machine</a>
+  </div>
+</div>
+<div class="body" style="padding-top:20px">
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <nav aria-label="Étapes" style="flex:0 0 220px;display:flex;flex-direction:column;gap:2px"><button type="button" class="step" data-go="general" aria-current="false"><span>Général</span><small class="t3">win11-dev, Faible latence</small></button><button type="button" class="step" data-go="systeme" aria-current="false"><span>Système</span><small class="t3">Windows 11, UEFI, TPM 2.0</small></button><button type="button" class="step" data-go="disques" aria-current="false"><span>Disques</span><small class="t3">1 disque, 256 Go</small></button><button type="button" class="step" data-go="proc" aria-current="step"><span>Processeur</span><small class="t3" data-sum-proc>4 vCPU, cœurs 14 et 15</small></button><button type="button" class="step" data-go="mem" aria-current="false"><span>Mémoire</span><small class="t3">8 Go, hugepages 1 Go</small></button><button type="button" class="step" data-go="net" aria-current="false"><span>Réseau</span><small class="t3">vmbr0, VLAN 20</small></button><button type="button" class="step" data-go="conf" aria-current="false"><span>Confirmation</span><small class="t3">Fichier et commande</small></button></nav>
+    <div style="flex:999 1 520px;min-width:0"><section data-step="general" hidden style="display:flex;flex-direction:column;gap:20px"><h2 style="margin:0;font-size:16px;font-weight:500">Général</h2><div class="card" style="padding:16px"><div class="form-grid"><label class="field"><span>Nom</span><input class="input mono" type="text" value="win11-dev" ></label><label class="field"><span>ID</span><input class="input mono" type="number" value="106" ><small>Premier ID libre</small></label><label class="field"><span>Nœud</span><select class="input" ><option>srv-01</option></select></label><label class="field"><span>Pool de ressources</span><select class="input" ><option>Aucun</option><option>lab</option><option>production</option></select></label><label class="field"><span>Tags</span><input class="input" type="text" value="dev, windows" ></label><label class="field"><span>Profil</span><select class="input" data-profile><option>Équilibré</option><option selected>Faible latence</option><option>Densité</option><option>Aucun (tout à la main)</option></select><small>Pré-remplit chaque étape, tout reste modifiable</small></label></div></div><div class="card" style="padding:16px"><label class="check"><input class="cb" type="checkbox"><span><b>Démarrer avec l’hôte</b><span class="t3" style="font-size:13px">Ordre 3, délai de 30 s</span> </span></label></div></section><section data-step="systeme" hidden style="display:flex;flex-direction:column;gap:20px"><h2 style="margin:0;font-size:16px;font-weight:500">Système</h2><div class="card" style="padding:16px"><div class="form-grid"><label class="field"><span>Système invité</span><select class="input" ><option selected>Windows 11 / Server 2025</option><option>Windows 10 / Server 2019</option><option>Linux 6.x</option><option>Linux 2.6 à 5.x</option><option>Autre</option></select></label><label class="field"><span>Image d’installation</span><select class="input" ><option>iso:Win11_25H2_French_x64.iso</option><option>iso:debian-13.2.0-amd64-netinst.iso</option><option>Aucune</option></select></label><label class="field"><span>Firmware</span><select class="input" ><option>UEFI (OVMF)</option><option>BIOS (SeaBIOS)</option></select></label><label class="field"><span>Type de machine</span><select class="input" ><option>q35, dernière version</option><option>q35, version 10.1</option><option>q35, version 9.2</option><option>i440fx</option></select></label><label class="field"><span>Disque EFI</span><select class="input" ><option>local-zfs</option><option>nas-s3</option></select></label><label class="field"><span>TPM</span><select class="input" ><option>v2.0 sur local-zfs</option><option>v1.2 sur local-zfs</option><option>Aucun</option></select></label></div></div><div class="card" style="padding:16px"><label class="check"><input class="cb" type="checkbox" checked><span><b>Secure Boot</b><span class="t3" style="font-size:13px">Clés Microsoft préinscrites dans le disque EFI</span> </span></label><label class="check"><input class="cb" type="checkbox" checked><span><b>Pilotes VirtIO</b><span class="t3" style="font-size:13px">Injectés pendant l’installation de Windows, aucun ISO à monter</span> </span></label><label class="check"><input class="cb" type="checkbox" checked><span><b>Agent invité QEMU</b><span class="t3" style="font-size:13px">Arrêt propre, adresse IP et gel du système de fichiers pendant les sauvegardes</span> </span></label></div></section><section data-step="disques" hidden style="display:flex;flex-direction:column;gap:20px"><h2 style="margin:0;font-size:16px;font-weight:500">Disques</h2><div class="card" style="padding:8px"><div class="table-wrap"><table>
+<thead><tr><th>Disque</th><th>Stockage</th><th class="num">Taille</th><th>Bus</th><th>Cache</th><th>E/S</th><th>Options</th><th></th></tr></thead>
+<tbody>
+<tr><td class="mono">scsi0</td><td>local-zfs</td><td class="num">256 Go</td><td>VirtIO SCSI single</td><td>none</td><td class="mono">io_uring</td><td class="t2">iothread, discard, SSD, sauvegardé</td><td style="text-align:right"><button class="btn ghost" type="button" aria-label="Modifier scsi0" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr>
+</tbody></table></div></div><div class="card" style="padding:16px"><div class="form-grid"><label class="field"><span>Cache</span><select class="input" ><option>none (recommandé avec ZFS)</option><option>writeback</option><option>writethrough</option><option>directsync</option><option>unsafe</option></select></label><label class="field"><span>Mode d’E/S asynchrones</span><select class="input" ><option>io_uring</option><option>native</option><option>threads</option></select></label><label class="field"><span>Lecture max</span><input class="input" type="text" value="illimitée" ><small>Mo/s, rafales autorisées</small></label><label class="field"><span>Écriture max</span><input class="input" type="text" value="illimitée" ><small>Mo/s</small></label><label class="field"><span>IOPS lecture</span><input class="input" type="text" value="illimitées" ></label><label class="field"><span>IOPS écriture</span><input class="input" type="text" value="illimitées" ></label></div></div><div><button class="btn" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>Ajouter un disque</button></div></section><section data-step="proc" style="display:flex;flex-direction:column;gap:20px"><h2 style="margin:0;font-size:16px;font-weight:500">Processeur</h2><div class="card" style="padding:16px"><div class="form-grid"><label class="field"><span>Sockets</span><input class="input mono" type="number" value="1" min="1" data-topo="sockets"></label><label class="field"><span>Cœurs par socket</span><input class="input mono" type="number" value="2" min="1" data-topo="cores"></label><label class="field"><span>Threads par cœur</span><select class="input" data-topo="threads"><option selected>2</option><option>1</option></select></label><label class="field"><span>Type de CPU</span><select class="input" ><option selected>host</option><option>x86-64-v4</option><option>x86-64-v3</option><option>x86-64-v2-AES</option><option>EPYC-Genoa</option><option>Personnalisé…</option></select><small>host : performances maximales, migration à chaud limitée aux CPU identiques</small></label><label class="field"><span>Priorité</span><input class="input mono" type="number" value="2048" ><small>Parts CPU, 1024 par défaut</small></label><label class="field"><span>Limite</span><input class="input" type="text" value="aucune" ><small>En nombre de cœurs, ex. 2,5</small></label><label class="field"><span>vCPU max (hotplug)</span><input class="input mono" type="number" value="4" ></label><div class="field" style="justify-content:flex-end"><span>Total</span><span class="mono" data-total style="font-size:22px;line-height:34px">4 vCPU</span></div></div></div><div class="card" style="padding:16px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px"><b style="font-weight:500">Affinité</b><div class="seg" role="group" aria-label="Mode"><button type="button" aria-pressed="true">Réserver</button><button type="button" aria-pressed="false">Partager</button><button type="button" aria-pressed="false">Libre</button></div></div><div class="core-grid"><button type="button" class="core" data-core="0" aria-pressed="false" disabled aria-label="Cœur 0"><span></span><span></span><em class="mono">c0</em></button><button type="button" class="core" data-core="1" aria-pressed="false" disabled aria-label="Cœur 1"><span></span><span></span><em class="mono">c1</em></button><button type="button" class="core" data-core="2" aria-pressed="false" disabled aria-label="Cœur 2"><span></span><span></span><em class="mono">c2</em></button><button type="button" class="core" data-core="3" aria-pressed="false" disabled aria-label="Cœur 3"><span></span><span></span><em class="mono">c3</em></button><button type="button" class="core" data-core="4" aria-pressed="false" disabled aria-label="Cœur 4"><span></span><span></span><em class="mono">c4</em></button><button type="button" class="core" data-core="5" aria-pressed="false" disabled aria-label="Cœur 5"><span></span><span></span><em class="mono">c5</em></button><button type="button" class="core" data-core="6" aria-pressed="false" disabled aria-label="Cœur 6"><span></span><span></span><em class="mono">c6</em></button><button type="button" class="core" data-core="7" aria-pressed="false" aria-label="Cœur 7"><span></span><span></span><em class="mono">c7</em></button><button type="button" class="core" data-core="8" aria-pressed="false" disabled aria-label="Cœur 8"><span></span><span></span><em class="mono">c8</em></button><button type="button" class="core" data-core="9" aria-pressed="false" disabled aria-label="Cœur 9"><span></span><span></span><em class="mono">c9</em></button><button type="button" class="core" data-core="10" aria-pressed="false" disabled aria-label="Cœur 10"><span></span><span></span><em class="mono">c10</em></button><button type="button" class="core" data-core="11" aria-pressed="false" disabled aria-label="Cœur 11"><span></span><span></span><em class="mono">c11</em></button><button type="button" class="core" data-core="12" aria-pressed="false" disabled aria-label="Cœur 12"><span></span><span></span><em class="mono">c12</em></button><button type="button" class="core" data-core="13" aria-pressed="false" disabled aria-label="Cœur 13"><span></span><span></span><em class="mono">c13</em></button><button type="button" class="core" data-core="14" aria-pressed="true" aria-label="Cœur 14"><span></span><span></span><em class="mono">c14</em></button><button type="button" class="core" data-core="15" aria-pressed="true" aria-label="Cœur 15"><span></span><span></span><em class="mono">c15</em></button></div><p class="t3" style="margin:12px 0 0;font-size:13px">Plein gris : déjà pris par une autre machine ou par l’hôte. Contour : libre. Les deux cases d’un cœur sont ses deux threads. <span data-aff class="mono" style="color:var(--amber)">cœurs 14 et 15</span></p></div><div class="card" style="padding:16px"><label class="check"><input class="cb" type="checkbox" checked><span><b>NUMA</b><span class="t3" style="font-size:13px">Mémoire allouée sur le même nœud que les cœurs choisis</span> </span></label><label class="check"><input class="cb" type="checkbox" checked><span><b>Isoler les cœurs réservés</b><span class="t3" style="font-size:13px">Retirés de l’ordonnanceur de l’hôte tant que la machine tourne (cpuset)</span> </span></label><label class="check"><input class="cb" type="checkbox" checked><span><b>Déplacer les interruptions</b><span class="t3" style="font-size:13px">IRQ de la carte réseau et des périphériques passés sur les cœurs de la machine</span> </span></label><div style="border-top:1px solid var(--line);margin-top:4px;padding-top:12px"><b style="font-weight:500">Flags</b></div><label class="check"><input class="cb" type="checkbox" checked><span><b>+invtsc</b><span class="t3" style="font-size:13px">Horloge invariante, utile aux jeux et à l’audio temps réel</span> <span class="mono">invtsc</span></span></label><label class="check"><input class="cb" type="checkbox" checked><span><b>Enlightenments Hyper-V</b><span class="t3" style="font-size:13px">Optimisations que Windows sait utiliser quand il est virtualisé</span> <span class="mono">hv_relaxed, hv_vapic, hv_time, hv_stimer…</span></span></label><label class="check"><input class="cb" type="checkbox"><span><b>+aes, +pcid, +spec-ctrl</b><span class="t3" style="font-size:13px">Déjà inclus avec host, à forcer pour un type de CPU générique</span> <span class="mono">aes, pcid, spec-ctrl</span></span></label></div></section><section data-step="mem" hidden style="display:flex;flex-direction:column;gap:20px"><h2 style="margin:0;font-size:16px;font-weight:500">Mémoire</h2><div class="card" style="padding:16px"><div class="form-grid"><label class="field"><span>Taille</span><input class="input mono" type="text" value="8 Go" ></label><label class="field"><span>Minimum (ballooning)</span><input class="input mono" type="text" value="8 Go" ><small>Égal à la taille : ballooning inactif</small></label><label class="field"><span>Hugepages</span><select class="input" ><option selected>1 Go</option><option>2 Mo</option><option>Aucune</option></select><small>8 pages ajoutées au démarrage, 30 Go libres</small></label></div></div><div class="card" style="padding:16px"><label class="check"><input class="cb" type="checkbox" checked><span><b>Préallouer au démarrage</b><span class="t3" style="font-size:13px">Toute la mémoire est réservée avant de lancer la machine</span> </span></label><label class="check"><input class="cb" type="checkbox"><span><b>Partage de pages (KSM)</b><span class="t3" style="font-size:13px">Économise la mémoire entre machines identiques, ajoute de la latence</span> </span></label></div></section><section data-step="net" hidden style="display:flex;flex-direction:column;gap:20px"><h2 style="margin:0;font-size:16px;font-weight:500">Réseau</h2><div class="card" style="padding:16px"><div class="form-grid"><label class="field"><span>Pont</span><select class="input" ><option>vmbr0 (LAN)</option><option>vmbr1 (VLAN 20–40)</option></select></label><label class="field"><span>VLAN</span><input class="input mono" type="number" value="20" ></label><label class="field"><span>Modèle</span><select class="input" ><option>VirtIO (paravirtualisé)</option><option>Intel e1000e</option><option>Realtek RTL8139</option><option>VMware vmxnet3</option></select></label><label class="field"><span>Adresse MAC</span><input class="input mono" type="text" value="automatique" ></label><label class="field"><span>MTU</span><input class="input mono" type="number" value="1500" ><small>Hériter du pont</small></label><label class="field"><span>Files (multiqueue)</span><input class="input mono" type="number" value="4" ><small>Une par vCPU au maximum</small></label><label class="field"><span>Débit max</span><input class="input" type="text" value="illimité" ><small>Mo/s</small></label></div></div><div class="card" style="padding:16px"><label class="check"><input class="cb" type="checkbox" checked><span><b>Pare-feu</b><span class="t3" style="font-size:13px">Règles de la machine et du groupe « postes »</span> </span></label><label class="check"><input class="cb" type="checkbox"><span><b>Débranchée au démarrage</b><span class="t3" style="font-size:13px">Utile pour une installation hors ligne</span> </span></label></div></section><section data-step="conf" hidden style="display:flex;flex-direction:column;gap:20px"><h2 style="margin:0;font-size:16px;font-weight:500">Confirmation</h2><div class="card" style="padding:14px 16px 12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><b style="font-weight:500">Fichier généré</b><span class="t3 mono" style="font-size:12px">/etc/hyperion/vm/106.toml</span></div></div><pre class="code" style="border-radius:12px;border:1px solid var(--line)"><span class="k">name</span>    = "win11-dev"
+<span class="k">profile</span> = "latency"
+tags    = ["dev", "windows"]
+
+[<span class="k">cpu</span>]
+model    = "host"
+topology = { sockets = 1, cores = 2, threads = 2 }
+pin      = "14-15"
+priority = 2048           <span class="m"># modifié, profil : 1536</span>
+
+[<span class="k">memory</span>]
+size      = "8G"
+hugepages = "1G"
+
+[[<span class="k">disk</span>]]
+id     = "scsi0"
+volume = "local-zfs:new"
+size   = "256G"           <span class="m"># modifié, profil : 128G</span>
+
+[[<span class="k">nic</span>]]
+id     = "net0"
+bridge = "vmbr0"
+vlan   = 20</pre><div class="card" style="padding:16px"><label class="check"><input class="cb" type="checkbox" checked><span><b>Démarrer après la création</b><span class="t3" style="font-size:13px">L’installation de Windows s’ouvre dans la console</span> </span></label><label class="check"><input class="cb" type="checkbox" checked><span><b>Ajouter à la sauvegarde nocturne</b><span class="t3" style="font-size:13px">Vers nas-s3, 7 versions gardées</span> </span></label></div><p class="t3" style="margin:0;font-size:13px">Périphériques PCI et USB : à ajouter depuis l’onglet Matériel une fois la machine créée.</p></section></div>
+    <aside class="card" style="flex:1 1 300px;min-width:0;max-width:380px;position:sticky;top:20px" aria-labelledby="sum-t">
+      <div class="card-head"><h2 id="sum-t">Aperçu</h2><span class="src profil">Faible latence</span></div>
+      <div style="padding:0 16px 12px;display:flex;flex-direction:column;gap:8px">
+        <span class="t2" style="font-size:13px">Écarts avec le profil</span>
+        <div style="display:flex;justify-content:space-between;gap:12px"><span>Priorité CPU</span><span class="mono" style="font-size:13px;color:var(--amber)">1536 → 2048</span></div>
+        <div style="display:flex;justify-content:space-between;gap:12px"><span>Disque scsi0</span><span class="mono" style="font-size:13px;color:var(--amber)">128 → 256 Go</span></div>
+      </div>
+      <pre class="code"><span class="c"># commande QEMU, extrait</span>
+-cpu host,+invtsc,hv_relaxed,hv_time…
+<span class="k" data-smp>-smp 4,sockets=1,cores=2,threads=2</span>
+-m 8G,mem-path=/dev/hugepages1G
+<span class="c"># config</span>
+<span class="m" data-pin>pin = "14,15"</span></pre>
+    </aside>
+  </div>
+</div>
+</main>
+<section class="tasks" aria-labelledby="tasks-title">
+  <div class="tasks-head"><h2 id="tasks-title">Tâches</h2><span class="t3" style="font-size:13px">1 en cours, 1 en erreur sur les dernières 24 h</span>
+    <div class="actions"><button class="btn ghost" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Filtrer</button><button class="btn ghost" type="button">Journal du cluster</button></div></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Début</th><th>Fin</th><th>Nœud</th><th>Utilisateur</th><th>Description</th><th>Statut</th></tr></thead>
+    <tbody><tr><td class="mono">01:12:40</td><td class="mono t3">—</td><td>srv-01</td><td class="t2">admin</td><td>Démarrage de 100 (win11-gaming)</td><td class="status-run">En cours</td></tr><tr><td class="mono">01:09:02</td><td class="mono t3">01:09:05</td><td>srv-01</td><td class="t2">admin</td><td>Snapshot de 102 « avant-maj-nextcloud »</td><td class="status-ok">OK</td></tr><tr><td class="mono">00:58:17</td><td class="mono t3">00:58:44</td><td>srv-01</td><td class="t2">admin</td><td>Création de 105 (kali-tests) depuis iso:kali-2026.3</td><td class="status-ok">OK</td></tr><tr><td class="mono">00:41:03</td><td class="mono t3">00:41:03</td><td>srv-01</td><td class="t2">api:terraform</td><td>Modification de la config de 101 (memory 6G → 8G)</td><td class="status-ok">OK</td></tr><tr><td class="mono">hier 03:00</td><td class="mono t3">hier 03:21</td><td>srv-01</td><td class="t2">planificateur</td><td>Sauvegarde nocturne de 6 machines vers nas-s3</td><td class="status-ok">OK</td></tr><tr><td class="mono">hier 02:59</td><td class="mono t3">hier 02:59</td><td>srv-01</td><td class="t2">planificateur</td><td>Vérification du pool tank (scrub planifié)</td><td class="status-err">Erreur : pool occupé, reporté</td></tr></tbody>
+  </table></div>
+</section>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+$$('[data-go]').forEach(b => b.addEventListener('click', () => {
+  $$('[data-go]').forEach(x => x.setAttribute('aria-current', x === b ? 'step' : 'false'));
+  $$('[data-step]').forEach(p => p.hidden = p.dataset.step !== b.dataset.go);
+}));
+const topo = () => {
+  const [s, c, t] = ['sockets', 'cores', 'threads'].map(k => Math.max(1, +$(`[data-topo="${k}"]`).value || 1));
+  const n = s * c * t;
+  $('[data-total]').textContent = `${n} vCPU`;
+  $('[data-smp]').textContent = `-smp ${n},sockets=${s},cores=${c},threads=${t}`;
+  return n;
+};
+const cores = () => {
+  const on = $$('.core[aria-pressed="true"]').map(b => +b.dataset.core).sort((a, b) => a - b);
+  const txt = on.length ? (on.length === 1 ? `cœur ${on[0]}` : `cœurs ${on.join(', ')}`) : 'aucun cœur réservé';
+  $('[data-aff]').textContent = txt;
+  $('[data-sum-proc]').textContent = `${topo()} vCPU, ${txt}`;
+  $('[data-pin]').textContent = on.length ? `pin = "${on.join(',')}"` : '# aucun épinglage';
+};
+$$('[data-topo]').forEach(i => i.addEventListener('input', cores));
+$$('.core:not(:disabled)').forEach(b => b.addEventListener('click', () => {
+  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); cores();
+}));
+$$('.seg').forEach(g => $$('button', g).forEach(b => b.addEventListener('click', () => {
+  $$('button', g).forEach(x => x.setAttribute('aria-pressed', x === b));
+})));
+cores();
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>win11-gaming, matériel — Hyperion</title>
+<link rel="icon" href="../../brand/web/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="app">
+<header class="top">
+  <a class="brand" href="index.html"><svg width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><rect x="26" y="26" width="60" height="60" rx="9" fill="#EDEDED"/><rect x="26" y="98" width="60" height="60" rx="9" fill="#EDEDED"/><rect x="26" y="170" width="60" height="60" rx="9" fill="#EDEDED"/><rect x="170" y="26" width="60" height="60" rx="9" fill="#EDEDED"/><rect x="170" y="98" width="60" height="60" rx="9" fill="#EDEDED"/><rect x="170" y="170" width="60" height="60" rx="9" fill="#EDEDED"/><rect x="98" y="98" width="60" height="60" rx="9" fill="#F2B547"/></svg>Hyperion</a>
+  <label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Rechercher une machine, un stockage, une tâche" aria-label="Rechercher"><kbd>⌘K</kbd></label>
+  <div class="top-right">
+    <span class="t3 mono" style="font-size:12px">v0.1.0</span>
+    <button class="btn ghost" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>admin@local</button>
+  </div>
+</header>
+<nav class="tree" aria-label="Ressources">
+  <div class="tree-label"><span>Centre de données</span><span class="mono">1 nœud</span></div>
+  <a class="node" href="index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>srv-01<span class="meta">12 j</span></a>
+  <div class="tree-group"><div class="tree-label lvl1"><span>Machines virtuelles</span><span class="mono">6</span></div><a class="node lvl2" href="vm-materiel.html" aria-current="page"><span class="dot"></span><span class="id">100</span>win11-gaming<span class="meta">8 vCPU</span></a><a class="node lvl2" href="vm-materiel.html"><span class="dot"></span><span class="id">101</span>ubuntu-docker<span class="meta">8 vCPU</span></a><a class="node lvl2" href="vm-materiel.html"><span class="dot"></span><span class="id">102</span>debian-nextcloud<span class="meta">4 vCPU</span></a><a class="node lvl2" href="vm-materiel.html"><span class="dot"></span><span class="id">103</span>winsrv-ad<span class="meta">4 vCPU</span></a><a class="node lvl2" href="vm-materiel.html"><span class="dot off"></span><span class="id">104</span>opnsense-lab<span class="meta"></span></a><a class="node lvl2" href="vm-materiel.html"><span class="dot off"></span><span class="id">105</span>kali-tests<span class="meta"></span></a></div>
+  <div class="tree-group"><div class="tree-label lvl1"><span>Conteneurs</span><span class="mono">3</span></div><a class="node lvl2" href="index.html"><span class="dot"></span><span class="id">200</span>pihole</a><a class="node lvl2" href="index.html"><span class="dot"></span><span class="id">201</span>traefik</a><a class="node lvl2" href="index.html"><span class="dot off"></span><span class="id">202</span>grafana</a></div>
+  <div class="tree-group"><div class="tree-label lvl1"><span>Stockage</span></div>
+    <a class="node lvl2" href="index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>local-zfs<span class="meta">30 %</span></a>
+    <a class="node lvl2" href="index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></svg>nas-s3<span class="meta">sauvegardes</span></a>
+    <a class="node lvl2" href="index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>iso<span class="meta">14 images</span></a>
+  </div>
+  <div class="tree-group"><div class="tree-label lvl1"><span>Réseau</span></div>
+    <a class="node lvl2" href="index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/></svg>vmbr0<span class="meta">LAN</span></a>
+    <a class="node lvl2" href="index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/></svg>vmbr1<span class="meta">VLAN 20–40</span></a>
+  </div>
+</nav>
+<main class="content">
+<div class="page-head">
+  <h1>win11-gaming</h1><span class="chip">100</span>
+  <span style="display:inline-flex;align-items:center;gap:8px" class="t2"><span class="dot"></span>En marche depuis 1 min sur srv-01</span>
+  <div class="actions">
+    <button class="btn" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 6-5-6-5M12 19h8"/></svg>Console</button>
+    <button class="btn danger" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>Arrêter</button>
+    <button class="btn" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Redémarrer</button>
+    <button class="btn" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>Snapshot</button>
+    <button class="btn" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Migrer</button>
+    <button class="btn" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Cloner</button>
+    <button class="btn ghost" type="button" aria-label="Plus d'actions"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+  </div>
+</div>
+<div class="tabs" role="tablist" aria-label="Vues de la machine"><button class="tab" type="button" role="tab" aria-selected="false">Résumé</button><button class="tab" type="button" role="tab" aria-selected="false">Console</button><button class="tab" type="button" role="tab" aria-selected="true">Matériel</button><button class="tab" type="button" role="tab" aria-selected="false">Options</button><button class="tab" type="button" role="tab" aria-selected="false">Cloud-init</button><button class="tab" type="button" role="tab" aria-selected="false">Snapshots</button><button class="tab" type="button" role="tab" aria-selected="false">Sauvegardes</button><button class="tab" type="button" role="tab" aria-selected="false">Réplication</button><button class="tab" type="button" role="tab" aria-selected="false">Pare-feu</button><button class="tab" type="button" role="tab" aria-selected="false">Permissions</button><button class="tab" type="button" role="tab" aria-selected="false">Tâches</button></div>
+<div class="body">
+  <div class="notice" role="status">
+    <span style="flex:1">2 changements attendent un redémarrage : VLAN de net0 (10 → 20) et ajout de usb1</span>
+    <button class="btn" type="button">Annuler</button>
+    <button class="btn primary" type="button">Redémarrer et appliquer</button>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+    <section class="card" style="flex:999 1 620px;min-width:0" aria-labelledby="hw-t">
+      <div class="card-head" style="flex-wrap:wrap">
+        <h2 id="hw-t">Matériel</h2>
+        <div class="actions">
+          <div class="seg" role="group" aria-label="Filtre"><button type="button" aria-pressed="true">Tout</button><button type="button" aria-pressed="false">Modifiés (7)</button></div>
+          <button class="btn" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>Ajouter<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <button class="btn" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Revenir au profil</button>
+        </div>
+      </div>
+      <div class="table-wrap" style="padding:0 4px 8px"><table><tr><th colspan="4" style="height:40px;padding-top:12px;color:var(--tx2);font-size:13px">Système</th></tr><tr><td class="t2" style="width:150px">Firmware</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">UEFI (OVMF 2025.08), Secure Boot activé</td><td style="width:80px"><span class="src profil">Profil</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier Firmware" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">Type de machine</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">q35, version 10.1</td><td style="width:80px"><span class="src profil">Profil</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier Type de machine" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">Disque EFI</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">local-zfs:vm-100-efi, 4 Mo, clés Microsoft préinscrites</td><td style="width:80px"><span class="src profil">Profil</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier Disque EFI" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">TPM</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">v2.0, local-zfs:vm-100-tpm</td><td style="width:80px"><span class="src profil">Profil</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier TPM" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">Agent invité</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">Activé, trim après déplacement de disque</td><td style="width:80px"><span class="src defaut">Défaut</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier Agent invité" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><th colspan="4" style="height:40px;padding-top:12px;color:var(--tx2);font-size:13px">Processeur</th></tr><tr><td class="t2" style="width:150px">Type</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">host</td><td style="width:80px"><span class="src profil">Profil</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier Type" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">Flags</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">+invtsc, enlightenments Hyper-V : relaxed, vapic, spinlocks, time, stimer, synic, vpindex</td><td style="width:80px"><span class="src profil">Profil</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier Flags" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">Topologie</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">1 socket, 4 cœurs, 2 threads (8 vCPU)</td><td style="width:80px"><span class="src profil">Profil</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier Topologie" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">Affinité</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px"><div style="display:flex;align-items:center;gap:10px"><div class="strip"><span class="o"></span><span class="o"></span><span class="o"></span><span class="o"></span><span class="o"></span><span class="o"></span><span class="o"></span><span></span><span class="x"></span><span class="x"></span><span class="x"></span><span class="x"></span><span class="o"></span><span class="o"></span><span></span><span></span></div><span class="mono">8–11 (CPU hôte 8–11, 24–27), réservés</span></div></td><td style="width:80px"><span class="src profil">Profil</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier Affinité" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">NUMA</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">Activé, nœud 0</td><td style="width:80px"><span class="src profil">Profil</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier NUMA" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">Priorité</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">2048 parts (double de la normale)</td><td style="width:80px"><span class="src profil">Profil</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier Priorité" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">Limite</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">Aucune</td><td style="width:80px"><span class="src defaut">Défaut</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier Limite" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><th colspan="4" style="height:40px;padding-top:12px;color:var(--tx2);font-size:13px">Mémoire</th></tr><tr><td class="t2" style="width:150px">Taille</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">16 Go, fixe</td><td style="width:80px"><span class="src profil">Profil</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier Taille" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">Hugepages</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">1 Go × 16, préallouées au démarrage</td><td style="width:80px"><span class="src profil">Profil</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier Hugepages" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">Ballooning</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">Désactivé</td><td style="width:80px"><span class="src profil">Profil</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier Ballooning" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><th colspan="4" style="height:40px;padding-top:12px;color:var(--tx2);font-size:13px">Disques</th></tr><tr><td class="t2" style="width:150px">scsi0</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">local-zfs:vm-100-disk-0, 256 Go, VirtIO SCSI single, iothread, discard, SSD, cache none, aio io_uring</td><td style="width:80px"><span class="src profil">Profil</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier scsi0" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">scsi1</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">local-zfs:vm-100-disk-1, 1 To, mêmes options, jeux</td><td style="width:80px"><span class="src modif">Modifié</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier scsi1" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">Limites d’E/S</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">Aucune</td><td style="width:80px"><span class="src defaut">Défaut</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier Limites d’E/S" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><th colspan="4" style="height:40px;padding-top:12px;color:var(--tx2);font-size:13px">Réseau</th></tr><tr><td class="t2" style="width:150px">net0</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">VirtIO, vmbr0, VLAN 20, MTU 1500, 8 files, pare-feu actif, BC:24:11:3A:9F:02</td><td style="width:80px"><span class="src modif">Modifié</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier net0" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><th colspan="4" style="height:40px;padding-top:12px;color:var(--tx2);font-size:13px">Périphériques</th></tr><tr><td class="t2" style="width:150px">hostpci0</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">0000:03:00, NVIDIA RTX 5070 Ti (GPU et audio), PCIe, GPU principal, ROM-bar</td><td style="width:80px"><span class="src modif">Modifié</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier hostpci0" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">usb0</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">Hôte 046d:c547, récepteur Logitech</td><td style="width:80px"><span class="src modif">Modifié</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier usb0" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">usb1</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">Port 1-4 de l’hôte</td><td style="width:80px"><span class="src modif">Modifié</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier usb1" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">Affichage</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">Aucun, sortie sur le GPU passé</td><td style="width:80px"><span class="src modif">Modifié</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier Affichage" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">Port série</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">serial0, socket</td><td style="width:80px"><span class="src defaut">Défaut</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier Port série" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><th colspan="4" style="height:40px;padding-top:12px;color:var(--tx2);font-size:13px">Démarrage</th></tr><tr><td class="t2" style="width:150px">Ordre</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">scsi0, net0</td><td style="width:80px"><span class="src defaut">Défaut</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier Ordre" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">Démarrage auto</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">Oui, ordre 2, délai 30 s après srv-01</td><td style="width:80px"><span class="src modif">Modifié</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier Démarrage auto" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr><tr><td class="t2" style="width:150px">Arguments QEMU</td><td style="white-space:normal;padding-top:8px;padding-bottom:8px">—</td><td style="width:80px"><span class="src defaut">Défaut</span></td><td style="width:44px;text-align:right"><button class="btn ghost" type="button" aria-label="Modifier Arguments QEMU" style="padding:0 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button></td></tr></table></div>
+    </section>
+    <section class="card" style="flex:1 1 440px;min-width:0" aria-labelledby="hood-t">
+      <div class="card-head" style="flex-wrap:wrap">
+        <h2 id="hood-t">Sous le capot</h2>
+        <div class="actions">
+          <div class="seg" role="group" aria-label="Vue"><button type="button" data-view="qemu" aria-pressed="true">Commande QEMU</button><button type="button" data-view="toml" aria-pressed="false">Fichier de config</button></div>
+          <button class="btn ghost" type="button" data-copy><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copier</span></button>
+        </div>
+      </div>
+      <pre class="code" data-pane="qemu"><span class="k">/usr/bin/qemu-system-x86_64</span> \
+  -name win11-gaming,debug-threads=on \
+  -machine q35,accel=kvm,kernel-irqchip=on \
+  -cpu host,+invtsc,hv_relaxed,hv_vapic,hv_spinlocks=0x1fff,hv_time,hv_stimer,hv_synic,hv_vpindex \
+  -smp 8,sockets=1,cores=4,threads=2 \
+  -m 16G \
+  -object memory-backend-file,id=mem0,size=16G,mem-path=/dev/hugepages1G,prealloc=on \
+  -numa node,memdev=mem0 \
+  -drive if=pflash,unit=0,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.secboot.fd \
+  -drive if=pflash,unit=1,format=raw,file=/dev/zvol/tank/vm-100-efi \
+  -chardev socket,id=tpm0,path=/run/hyperion/100/swtpm.sock \
+  -tpmdev emulator,id=tpm,chardev=tpm0 -device tpm-crb,tpmdev=tpm \
+  -object iothread,id=io0 -device virtio-scsi-pci,id=scsi0,iothread=io0 \
+  -drive file=/dev/zvol/tank/vm-100-disk-0,if=none,id=d0,format=raw,cache=none,aio=io_uring,discard=unmap \
+  -device scsi-hd,drive=d0,rotation_rate=1 \
+<span class="m">  -drive file=/dev/zvol/tank/vm-100-disk-1,if=none,id=d1,format=raw,cache=none,aio=io_uring,discard=unmap \
+  -device scsi-hd,drive=d1,rotation_rate=1 \
+  -netdev tap,id=n0,ifname=tap100i0,vhost=on,queues=8 \
+  -device virtio-net-pci,netdev=n0,mac=BC:24:11:3A:9F:02,mq=on,vectors=18 \
+  -device vfio-pci,host=0000:03:00.0,multifunction=on,x-vga=on \
+  -device vfio-pci,host=0000:03:00.1 \
+  -device qemu-xhci -device usb-host,vendorid=0x046d,productid=0xc547 \
+  -device usb-host,hostbus=1,hostport=4 \</span>
+  -vga none -nographic \
+  -chardev socket,id=ser0,path=/run/hyperion/100/serial0.sock -serial chardev:ser0 \
+  -qmp unix:/run/hyperion/100/qmp.sock,server=on,wait=off
+
+<span class="c"># Threads vCPU 0–7 épinglés sur les CPU hôte 8–11 et 24–27, retirés de l’ordonnanceur
+# de l’hôte par cpuset tant que la machine tourne. Interruptions de la carte réseau
+# et du GPU déplacées sur les mêmes CPU.</span></pre>
+      <pre class="code" data-pane="toml" hidden><span class="c"># /etc/hyperion/vm/100.toml, versionné avec Git</span>
+<span class="k">name</span>    = "win11-gaming"
+<span class="k">profile</span> = "latency"
+
+[<span class="k">firmware</span>]
+type        = "uefi"
+secure_boot = true
+tpm         = "2.0"
+
+[<span class="k">cpu</span>]
+model    = "host"
+topology = { sockets = 1, cores = 4, threads = 2 }
+pin      = "8-11"        <span class="c"># cœurs physiques, CCD 1</span>
+hyperv   = "windows"
+
+[<span class="k">memory</span>]
+size      = "16G"
+hugepages = "1G"
+balloon   = false
+
+[[<span class="k">disk</span>]]
+id     = "scsi0"
+volume = "local-zfs:vm-100-disk-0"
+size   = "256G"
+<span class="m">
+[[disk]]                 # modifié
+id     = "scsi1"
+volume = "local-zfs:vm-100-disk-1"
+size   = "1T"
+
+[[nic]]                  # modifié
+id     = "net0"
+bridge = "vmbr0"
+vlan   = 20
+queues = 8
+
+[[pci]]                  # modifié
+host        = "0000:03:00"
+primary_gpu = true
+
+[[usb]]                  # modifié
+device = "046d:c547"
+
+[[usb]]
+port = "1-4"
+
+[autostart]              # modifié
+order = 2
+delay = "30s"</span></pre>
+      <p class="t3" style="margin:0;padding:12px 16px;font-size:13px;border-top:1px solid var(--line)">Le fichier fait foi. Modifie-le ici, par l’API ou depuis un dépôt Git : l’interface et la commande suivent. En ambre, ce qui diffère du profil.</p>
+    </section>
+  </div>
+</div>
+</main>
+<section class="tasks" aria-labelledby="tasks-title">
+  <div class="tasks-head"><h2 id="tasks-title">Tâches</h2><span class="t3" style="font-size:13px">1 en cours, 1 en erreur sur les dernières 24 h</span>
+    <div class="actions"><button class="btn ghost" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Filtrer</button><button class="btn ghost" type="button">Journal du cluster</button></div></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Début</th><th>Fin</th><th>Nœud</th><th>Utilisateur</th><th>Description</th><th>Statut</th></tr></thead>
+    <tbody><tr><td class="mono">01:12:40</td><td class="mono t3">—</td><td>srv-01</td><td class="t2">admin</td><td>Démarrage de 100 (win11-gaming)</td><td class="status-run">En cours</td></tr><tr><td class="mono">01:09:02</td><td class="mono t3">01:09:05</td><td>srv-01</td><td class="t2">admin</td><td>Snapshot de 102 « avant-maj-nextcloud »</td><td class="status-ok">OK</td></tr><tr><td class="mono">00:58:17</td><td class="mono t3">00:58:44</td><td>srv-01</td><td class="t2">admin</td><td>Création de 105 (kali-tests) depuis iso:kali-2026.3</td><td class="status-ok">OK</td></tr><tr><td class="mono">00:41:03</td><td class="mono t3">00:41:03</td><td>srv-01</td><td class="t2">api:terraform</td><td>Modification de la config de 101 (memory 6G → 8G)</td><td class="status-ok">OK</td></tr><tr><td class="mono">hier 03:00</td><td class="mono t3">hier 03:21</td><td>srv-01</td><td class="t2">planificateur</td><td>Sauvegarde nocturne de 6 machines vers nas-s3</td><td class="status-ok">OK</td></tr><tr><td class="mono">hier 02:59</td><td class="mono t3">hier 02:59</td><td>srv-01</td><td class="t2">planificateur</td><td>Vérification du pool tank (scrub planifié)</td><td class="status-err">Erreur : pool occupé, reporté</td></tr></tbody>
+  </table></div>
+</section>
+<script>
+const seg = document.querySelectorAll('[data-view]');
+seg.forEach(b => b.addEventListener('click', () => {
+  seg.forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('[data-pane]').forEach(p => p.hidden = p.dataset.pane !== b.dataset.view);
+}));
+document.querySelector('[data-copy]').addEventListener('click', e => {
+  const pane = document.querySelector('[data-pane]:not([hidden])');
+  navigator.clipboard?.writeText(pane.innerText);
+  e.currentTarget.lastChild.textContent = 'Copié';
+});
+</script>
+</body>
+</html>
